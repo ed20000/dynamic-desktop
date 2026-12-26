@@ -1,0 +1,36 @@
+动态桌面壁纸 · 源码与编译说明
+==================================
+
+一、目录内容
+  *.cs            全部源码（C#，.NET Framework 4.8，无 XAML）
+  app.manifest    程序清单（DPI 感知、asInvoker）
+  icon.ico        程序图标
+  build.bat       一键编译脚本
+
+二、如何编译
+  双击 build.bat 即可。它调用 Windows 自带的
+  C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe，
+  不需要安装 Visual Studio 或 .NET SDK。
+  编译产物会输出到上一级目录：..\动态桌面壁纸.exe
+
+  注意：编译前请先右键托盘退出正在运行的程序，
+  否则 exe 被占用会写不进去。
+
+三、主要文件说明
+  Program.cs            入口、单实例、旧版本进程清理
+  WallpaperApp.cs       主流程：托盘、看门狗、设置、资源统计
+  WallpaperHost.cs      壁纸宿主窗口（Progman 下的分层子窗口，绘制在 WM_PAINT 里）
+  FfmpegVideoPlayer.cs  ffmpeg 解码 + 双缓冲帧 + GDI 绘制 + 音频
+  DesktopHost.cs        SetParent / 层级定位
+  NativeMethods.cs      所有 Win32 / GDI P/Invoke
+  AppSettings.cs        settings.ini 读写、开机自启
+  SettingsWindow.cs     设置窗口（WPF，纯代码构建）
+  WallpaperTray.cs      托盘图标与菜单
+  Log.cs                日志
+
+四、关键实现点（修改时请注意）
+  1. 壁纸窗口必须是 WS_EX_LAYERED 的子窗口，挂在 Progman 下，
+     并插到 SHELLDLL_DefView（桌面图标层）正下方。
+  2. 画面必须在 WM_PAINT 里绘制；直接向窗口 DC 画不会被合成。
+  3. 不要用 HWND_BOTTOM 定位，否则会掉到壁纸 WorkerW 后面而不可见。
+  4. ffmpeg 以 -re 按实时速度输出 BGRA 原始帧，程序按屏幕分辨率读取。
