@@ -8,13 +8,15 @@
 
 ## 下载与快速开始
 
-到 [Releases](../../releases) 页面下载：
+到 [Releases](https://github.com/ed20000/dynamic-desktop/releases) 页面下载：
 
-| 文件 | 说明 |
+| Release 附件 | 说明 |
 | --- | --- |
-| `动态桌面壁纸-v1.2.8.zip` | 完整发布包：exe + ffmpeg.exe + 使用说明 + 源码，解压即可运行 |
-| `ffmpeg.exe` | 单独下载解码器（程序运行必需，和 exe 放同一目录） |
-| `窗台.mp4`、`窗台_镜像.mp4` | 两个测试视频，可选用 |
+| `dynamic-desktop-v1.2.8.zip` | 完整发布包（标签：动态桌面壁纸-v1.2.8.zip）：exe + ffmpeg.exe + 使用说明 + 源码，解压即可运行 |
+| `ffmpeg.exe` | 单独下载解码器（程序运行必需，和 exe 放同一目录；106 MB 超过 git 单文件限制，故放 Release） |
+| `chuangtai.mp4`（窗台.mp4）、`chuangtai-mirror.mp4`（窗台_镜像.mp4） | 两个示例 / 测试视频，可选用 |
+
+（GitHub 附件名不支持中文，所以附件名用英文，中文名称写在标签里。）
 
 运行步骤：
 
